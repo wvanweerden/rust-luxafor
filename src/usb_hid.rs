@@ -228,7 +228,7 @@ impl USBDeviceDiscovery {
             }
         }
 
-        if found_devices.len() > 0 {
+        if !found_devices.is_empty() {
             Ok(found_devices)
         } else {
             Err(crate::error::Error::DeviceNotFound)

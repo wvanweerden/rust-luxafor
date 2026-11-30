@@ -312,6 +312,16 @@ impl FromStr for SolidColor {
     }
 }
 
+impl From<[u8; 3]> for SolidColor {
+    fn from(value: [u8; 3]) -> Self {
+        Self::Custom {
+            red: value[0],
+            green: value[1],
+            blue: value[2],
+        }
+    }
+}
+
 // ------------------------------------------------------------------------------------------------
 
 impl Display for Wave {
